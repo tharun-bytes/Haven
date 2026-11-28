@@ -1,0 +1,15 @@
+export const REFERENCE_BASELINE_SERIES = [
+  { time: '17:00', referenceVariance: 1.2 },
+  { time: '17:30', referenceVariance: 2.4 },
+  { time: '18:00', referenceVariance: 4.8 },
+  { time: '18:30', referenceVariance: 3.1 },
+  { time: '19:00', referenceVariance: 1.9 },
+  { time: '19:30', referenceVariance: 6.2 },
+  { time: '20:00', referenceVariance: 5.4 },
+  { time: '20:30', referenceVariance: 2.1 },
+  { time: '21:00', referenceVariance: 1.4 },
+  { time: '21:30', referenceVariance: 0.9 },
+  { time: '22:00', referenceVariance: 0.8 },
+  { time: '22:30', referenceVariance: 0.7 },
+  { time: '23:00', referenceVariance: 0.6 },
+];

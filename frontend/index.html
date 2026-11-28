@@ -1,0 +1,316 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Heaven — Camera-Free Wi-Fi CSI Elderly Safety Monitoring</title>
+  
+  <!-- Fonts: Space Grotesk ('SG') & JetBrains Mono ('JB') -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheets -->
+  <link rel="stylesheet" href="css/styles.css">
+  <link rel="stylesheet" href="css/components.css">
+</head>
+<body>
+
+  <!-- SVG Color-Grade Filters from UI Reference -->
+  <svg class="svgdefs">
+    <filter id="grade" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.0018 0.0105 0.0154 0.0228 0.0307 0.0404 0.0485 0.0585 0.0719 0.0923 0.1205 0.1466 0.1657 0.1866 0.2197 0.2405 0.2485 0.2921 0.3362 0.3465 0.3472 0.3781 0.3781 0.4078 0.4199 0.4391 0.4604 0.4763 0.4798 0.5197 0.5473 0.5720 0.5995 0.6048 0.6232 0.6322 0.6483 0.6734 0.7201 0.7201 0.7410 0.7707 0.7707 0.7790 0.8084 0.8084 0.8390 0.8595 0.8707 0.8870 0.8993 0.9085 0.9132 0.9132 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9162 0.9238 0.9300"/>
+        <feFuncG type="table" tableValues="0.0023 0.0106 0.0159 0.0250 0.0333 0.0445 0.0535 0.0620 0.0707 0.0827 0.0936 0.1063 0.1214 0.1402 0.1678 0.1727 0.2029 0.2176 0.2461 0.2757 0.2814 0.3050 0.3415 0.3692 0.3826 0.3884 0.4617 0.4617 0.4617 0.4643 0.4643 0.4808 0.5706 0.6005 0.6005 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6390 0.6524 0.6664 0.6805 0.6945 0.7086 0.7227 0.7367 0.7508 0.7648 0.7789 0.7929 0.8070 0.8211 0.8351 0.8492 0.8632 0.8773 0.8913 0.9054 0.9195 0.9300"/>
+        <feFuncB type="table" tableValues="0.0021 0.0110 0.0187 0.0311 0.0377 0.0466 0.0584 0.0706 0.0791 0.0924 0.1039 0.1145 0.1316 0.1464 0.1614 0.1719 0.1887 0.2014 0.2247 0.2458 0.2954 0.2954 0.3089 0.3938 0.3938 0.3988 0.3988 0.4581 0.4581 0.4762 0.4762 0.4763 0.5374 0.5560 0.5813 0.5813 0.5813 0.5813 0.5835 0.5969 0.6104 0.6238 0.6373 0.6507 0.6642 0.6777 0.6911 0.7046 0.7181 0.7315 0.7449 0.7584 0.7719 0.7853 0.7988 0.8123 0.8257 0.8391 0.8526 0.8661 0.8795 0.8930 0.9065 0.9199 0.9300"/>
+      </feComponentTransfer>
+    </filter>
+    <filter id="grade2" color-interpolation-filters="sRGB">
+      <feComponentTransfer>
+        <feFuncR type="table" tableValues="0.0016 0.0092 0.0136 0.0201 0.0270 0.0356 0.0427 0.0515 0.0633 0.0812 0.1060 0.1290 0.1458 0.1642 0.1933 0.2116 0.2187 0.2570 0.2959 0.3049 0.3055 0.3327 0.3327 0.3589 0.3695 0.3864 0.4052 0.4191 0.4222 0.4573 0.4816 0.5034 0.5276 0.5322 0.5484 0.5563 0.5705 0.5926 0.6337 0.6337 0.6521 0.6782 0.6782 0.6855 0.7114 0.7114 0.7383 0.7564 0.7662 0.7806 0.7914 0.7995 0.8036 0.8036 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8063 0.8129 0.8184"/>
+        <feFuncG type="table" tableValues="0.0015 0.0069 0.0103 0.0163 0.0216 0.0289 0.0348 0.0403 0.0460 0.0538 0.0608 0.0691 0.0789 0.0911 0.1091 0.1123 0.1319 0.1414 0.1600 0.1792 0.1829 0.1983 0.2220 0.2400 0.2487 0.2525 0.3001 0.3001 0.3001 0.3018 0.3018 0.3125 0.3709 0.3903 0.3903 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4153 0.4241 0.4332 0.4423 0.4514 0.4606 0.4698 0.4789 0.4880 0.4971 0.5063 0.5154 0.5246 0.5337 0.5428 0.5520 0.5611 0.5702 0.5793 0.5885 0.5977 0.6045"/>
+        <feFuncB type="table" tableValues="0.0013 0.0066 0.0112 0.0187 0.0226 0.0280 0.0350 0.0424 0.0475 0.0554 0.0623 0.0687 0.0790 0.0878 0.0968 0.1031 0.1132 0.1208 0.1348 0.1475 0.1772 0.1772 0.1853 0.2363 0.2363 0.2393 0.2393 0.2749 0.2749 0.2857 0.2857 0.2858 0.3224 0.3336 0.3488 0.3488 0.3488 0.3488 0.3501 0.3581 0.3662 0.3743 0.3824 0.3904 0.3985 0.4066 0.4147 0.4228 0.4309 0.4389 0.4469 0.4550 0.4631 0.4712 0.4793 0.4874 0.4954 0.5035 0.5116 0.5197 0.5277 0.5358 0.5439 0.5519 0.5580"/>
+      </feComponentTransfer>
+    </filter>
+  </svg>
+
+  <!-- ======================================================================
+       GLOBAL SHARED ATMOSPHERIC STAGE & BACKGROUND (Fixed Across Entire App)
+       ====================================================================== -->
+  <div id="global-stage" aria-hidden="true">
+    <div class="stage-bg">
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="https://motionsites.org/assets/prompt-media/ec921711daab86fd52b3.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="stage-bg2">
+      <video autoplay muted loop playsinline preload="auto">
+        <source src="https://motionsites.org/assets/prompt-media/ec921711daab86fd52b3.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="stage-scrim"></div>
+  </div>
+
+  <!-- ======================================================================
+       APPLICATION ENTRY SCREEN (Adapted Reference Atmosphere & Hero)
+       ====================================================================== -->
+  <div id="screen-intro">
+
+    <!-- Intro Header -->
+    <header class="intro-header">
+      <div class="intro-logo-group">
+        <!-- Exact Inward 4-Chevron SVG Logo from Reference -->
+        <svg class="intro-logo-svg" viewBox="0 0 46 46" fill="none">
+          <g stroke="#FFFFFF" stroke-width="3" stroke-linecap="butt">
+            <!-- Arm 0: North -->
+            <path d="M23 0V19.5 M14 10.2L23 19.2L32 10.2"/>
+            <!-- Arm 90: East -->
+            <path d="M46 23H26.5 M36.8 14L27.8 23L36.8 32"/>
+            <!-- Arm 180: South -->
+            <path d="M23 46V26.5 M32 35.8L23 26.8L14 35.8"/>
+            <!-- Arm 270: West -->
+            <path d="M0 23H19.5 M9.2 32L18.2 23L9.2 14"/>
+          </g>
+        </svg>
+        <span class="intro-brand-text">HEAVEN</span>
+      </div>
+
+      <nav class="intro-nav">
+        <a class="intro-nav-link" href="#overview" data-target-view="overview">Live Overview</a>
+        <a class="intro-nav-link" href="#live" data-target-view="live_monitoring">CSI Spectrogram</a>
+        <a class="intro-nav-link" href="#health" data-target-view="sensor_health">Sensor Health</a>
+        <a class="intro-nav-link" id="link-how-it-works">How It Works</a>
+      </nav>
+
+      <button class="btn btn-sm btn-ghost-dark" id="btn-intro-top-open">
+        Open Dashboard &rarr;
+      </button>
+    </header>
+
+    <!-- Intro Hero Content -->
+    <div class="intro-frame">
+      <div class="intro-hero">
+        <div class="intro-badge">
+          <span class="dot"></span> Camera-Free Elderly Protection Prototype
+        </div>
+
+        <h1 class="intro-h1">
+          <span class="line">Elderly safety built into</span>
+          <span class="line">ambient Wi-Fi waves</span>
+        </h1>
+
+        <p class="intro-subcopy">
+          Engineered for camera-free home protection, continuous ESP32 CSI RF sensing,
+          and instant family awareness without intrusive indoor lenses.
+        </p>
+
+        <div class="intro-actions">
+          <!-- Primary Reference .btn -->
+          <button class="btn" id="btn-hero-open-dashboard">
+            Open Dashboard
+            <svg style="width:18px; height:18px; margin-left:4px;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </button>
+          <button class="btn btn-ghost-dark" id="btn-hero-how-it-works">
+            View How It Works
+          </button>
+        </div>
+      </div>
+
+      <!-- Reference Stat Callouts with Vertical Rules -->
+      <div class="intro-stats">
+        <div class="intro-stat-item">
+          <span class="intro-stat-num">0</span>
+          <span class="intro-stat-label">Indoor Cameras</span>
+        </div>
+        <div class="intro-stat-divider"></div>
+
+        <div class="intro-stat-item">
+          <span class="intro-stat-num">52</span>
+          <span class="intro-stat-label">CSI Subcarrier Bins</span>
+        </div>
+        <div class="intro-stat-divider"></div>
+
+        <div class="intro-stat-item">
+          <span class="intro-stat-num">~100Hz</span>
+          <span class="intro-stat-label">Acquisition Sampling</span>
+        </div>
+        <div class="intro-stat-divider"></div>
+
+        <div class="intro-stat-item">
+          <span class="intro-stat-num">100%</span>
+          <span class="intro-stat-label">Resident Privacy</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       MAIN DASHBOARD APPLICATION SCREEN
+       ====================================================================== -->
+  <div id="screen-dashboard">
+    <!-- Top App Navigation & Telemetry Bar -->
+    <header class="app-header">
+      <div class="brand-section" id="btn-brand-home" title="Click to view Introduction">
+        <div class="brand-logo" aria-label="Heaven Logo">
+          <svg viewBox="0 0 24 24">
+            <path d="M5 12.55a11 11 0 0 1 14.08 0"/>
+            <path d="M1.42 9a16 16 0 0 1 21.16 0"/>
+            <path d="M8.53 16.11a6 6 0 0 1 6.95 0"/>
+            <line x1="12" y1="20" x2="12.01" y2="20"/>
+          </svg>
+        </div>
+        <div class="brand-title">
+          <span class="brand-name">HEAVEN</span>
+          <span class="brand-tagline">Wi-Fi CSI Elderly Safety Monitoring</span>
+        </div>
+      </div>
+
+      <!-- Live Telemetry Badges -->
+      <div class="header-telemetry">
+        <div id="hdr-source-pill" class="telemetry-pill pill-source-simulated" title="Active Data Provenance">
+          <span class="indicator-dot"></span> SIMULATOR MODE
+        </div>
+        <div id="hdr-conn-pill" class="telemetry-pill pill-status-online" title="Hardware Link State">
+          <span class="indicator-dot"></span> ONLINE (50Hz)
+        </div>
+        <div class="telemetry-pill" style="background: var(--off-white); border-color: var(--border-color); color: var(--charcoal-light);">
+          <svg class="nav-icon" style="width:14px; height:14px;" viewBox="0 0 24 24"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Room: <strong style="color: var(--teal-light); margin-left: 4px;">Living Area</strong>
+        </div>
+        <button id="btn-toggle-intro-screen" class="btn btn-sm btn-ghost-dark" style="padding: 0.35rem 0.85rem;" title="Return to Hero Introduction Screen">
+          Intro Screen
+        </button>
+      </div>
+    </header>
+
+    <!-- Main Application Body -->
+    <div class="app-container">
+      <!-- Sidebar Navigation -->
+      <aside class="app-sidebar">
+        <ul class="nav-list">
+          <li>
+            <a class="nav-item active" data-view="overview" href="#overview">
+              <svg class="nav-icon" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              Overview
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="live_monitoring" href="#live">
+              <svg class="nav-icon" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+              Live Monitoring
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="activity_history" href="#history">
+              <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+              Activity History
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="incidents" href="#incidents">
+              <svg class="nav-icon" viewBox="0 0 24 24"><polygon points="7.86 2 16.14 2 22 7.86 22 16.14 16.14 22 7.86 22 2 16.14 2 7.86 7.86 2"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+              Incidents
+              <span class="nav-badge" id="nav-incidents-badge">1</span>
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="sensor_health" href="#health">
+              <svg class="nav-icon" viewBox="0 0 24 24"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+              Sensor Health
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="routine_insights" href="#routine">
+              <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+              Routine Insights
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="daily_summary" href="#summary">
+              <svg class="nav-icon" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/></svg>
+              Daily Summary
+            </a>
+          </li>
+          <li>
+            <a class="nav-item" data-view="settings" href="#settings">
+              <svg class="nav-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+              Settings
+            </a>
+          </li>
+        </ul>
+
+        <div class="sidebar-footer">
+          <div class="sidebar-room-badge">
+            <span>Active Device:</span>
+            <span class="sidebar-room-val">ESP32_HEAVEN_01</span>
+          </div>
+          <div class="sidebar-room-badge">
+            <span>Firmware:</span>
+            <span class="sidebar-room-val">ESP-IDF v5.3 CSI</span>
+          </div>
+        </div>
+      </aside>
+
+      <!-- Main Dynamic Content Region -->
+      <main class="app-main" id="view-content-root">
+        <!-- Dynamic Views Render Here -->
+      </main>
+    </div>
+  </div>
+
+  <!-- ======================================================================
+       "HOW IT WORKS" EXPLANATORY MODAL
+       ====================================================================== -->
+  <div id="modal-how-it-works" class="modal-backdrop">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">How Heaven Wi-Fi CSI Sensing Works</h3>
+        <button class="btn btn-ghost btn-sm" id="btn-close-how-modal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p><strong>1. Radio Frequency Multipath Perturbations</strong></p>
+        <p style="margin-bottom: 0.75rem;">
+          When an elderly resident moves through a room, their body reflects and scatters ambient 802.11n Wi-Fi signals.
+          An ESP32 DevKit captures the Channel State Information (CSI) across 52 subcarrier frequencies.
+        </p>
+
+        <p><strong>2. Continuous Feature Extraction</strong></p>
+        <p style="margin-bottom: 0.75rem;">
+          The local Python intelligence engine extracts time-domain variance, crest factor, and spectral Doppler shifts
+          without recording images, video, or audio conversations.
+        </p>
+
+        <p><strong>3. 60-Second Watch Window</strong></p>
+        <p style="margin-bottom: 0.75rem;">
+          Sudden perturbations trigger an observation period. If movement resumes, the event is marked safe.
+          If prolonged stillness persists in daytime living areas, an alert escalates to family caregivers.
+        </p>
+
+        <div class="banner-notice banner-info" style="margin-top: 1rem; margin-bottom: 0;">
+          <strong>Prototype Transparency:</strong> Heaven is an experimental prototype and not a certified medical device.
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-teal btn-sm" id="btn-modal-open-dash">Open Live Dashboard</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/api.js"></script>
+  <script src="js/state.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/views/overview.js"></script>
+  <script src="js/views/live_monitoring.js"></script>
+  <script src="js/views/activity_history.js"></script>
+  <script src="js/views/incidents.js"></script>
+  <script src="js/views/sensor_health.js"></script>
+  <script src="js/views/routine_insights.js"></script>
+  <script src="js/views/daily_summary.js"></script>
+  <script src="js/views/settings.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

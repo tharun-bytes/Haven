@@ -1,0 +1,116 @@
+/* ==========================================================================
+   HEAVEN Reusable Button (.ui-button) - Option B Uiverse-Inspired Style
+   ========================================================================== */
+
+.ui-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-family: var(--font-sg), sans-serif;
+  font-size: 13px;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  color: #7e97b8;
+  background-color: #e0e8ef;
+  border: 2px solid rgba(255, 255, 255, 0.4);
+  border-radius: 40px;
+  padding: 14px 24px 14px 28px;
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  box-shadow:
+    -4px -2px 16px 0 #ffffff,
+    4px 2px 16px 0 rgba(95, 157, 231, 0.48);
+}
+
+.ui-button:hover:not(:disabled) {
+  color: #516d91;
+  background-color: #e5edf5;
+  transform: translateY(-2px);
+  box-shadow:
+    -2px -1px 8px 0 #ffffff,
+    2px 1px 8px 0 rgba(95, 157, 231, 0.48);
+}
+
+.ui-button:active:not(:disabled) {
+  transform: translateY(0);
+  box-shadow: none;
+}
+
+.ui-button:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.ui-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Variant: Compact / Small */
+.ui-button--sm,
+.ui-button--compact {
+  font-size: 11px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  gap: 6px;
+}
+
+/* Variant: Secondary (Teal Glass) */
+.ui-button--secondary {
+  background-color: rgba(20, 184, 166, 0.18);
+  color: #2DD4BF;
+  border: 1px solid rgba(45, 212, 191, 0.35);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.ui-button--secondary:hover:not(:disabled) {
+  background-color: rgba(20, 184, 166, 0.3);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(45, 212, 191, 0.35);
+}
+
+/* Variant: Destructive / Danger */
+.ui-button--danger {
+  background-color: rgba(249, 112, 102, 0.2);
+  color: #FCA5A5;
+  border: 1px solid rgba(249, 112, 102, 0.45);
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.3);
+}
+
+.ui-button--danger:hover:not(:disabled) {
+  background-color: rgba(217, 45, 32, 0.85);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(249, 112, 102, 0.4);
+}
+
+/* Variant: Ghost (Transparent with subtle outline) */
+.ui-button--ghost {
+  background-color: rgba(255, 255, 255, 0.06);
+  color: #E2E8F0;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: none;
+}
+
+.ui-button--ghost:hover:not(:disabled) {
+  background-color: rgba(255, 255, 255, 0.14);
+  color: #ffffff;
+  border-color: rgba(255, 255, 255, 0.3);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ui-button {
+    transition: none !important;
+    transform: none !important;
+  }
+}
